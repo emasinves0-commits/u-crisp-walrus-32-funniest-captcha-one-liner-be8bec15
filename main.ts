@@ -10,14 +10,16 @@ import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The line: the machine does not merely reject the human — it acts on them
-// with machine verbs. The failed attempt is logged under their name,
-// timestamped, and forwarded to every CAPTCHA they will ever meet, so one
-// small failure becomes a permanent, travelling record. The sting lands on
-// the first read: the human came to prove they are not a robot and leaves
-// with a file. The flat "Incorrect." verdict plus the calm bureaucratic
-// escalation is pure CAPTCHA voice — polite, suspicious, faintly smug.
+// with a machine verb and a consequence that follows them. The failed human
+// is added to the test itself, so future humans will click on them to prove
+// they are not them: the person who came to prove they are human becomes
+// the proof. The flat "Incorrect." verdict plus the calm administrative
+// menace is pure CAPTCHA voice — polite, suspicious, faintly smug — and
+// the closing phrase mirrors the challenge's own catchphrase, so the twist
+// completes itself in the same breath. Chosen by GLM duel: 2-0 against the
+// incumbent "Changed It While You Were Clicking" (margin 3 + 3).
 const CAPTCHA_LINE =
-  "Incorrect. Attempt logged under your name, timestamped, and forwarded to every CAPTCHA you will ever meet.";
+  "Incorrect. I have added you to the test. Future humans will click on you to prove they are not you.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
